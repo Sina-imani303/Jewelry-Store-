@@ -74,7 +74,7 @@ export default function Hero() {
           </Canvas>
         </div>
 
-        <div className=" pointer-events-none absolute -right-30 top-1/2 h-80 w-[320px] -translate-y-1/2 rounded-full bg-[#d4af37]/10 blur-[140px]  sm:-right-20 sm:h-105 sm:w-105 lg:right-0 lg:h-190lg:w-190 lg:blur-[220px]  " />
+        {/* <div className=" pointer-events-none absolute -right-30 top-1/2 h-80 w-[320px] -translate-y-1/2 rounded-full bg-[#d4af37]/10 blur-[140px]  sm:-right-20 sm:h-105 sm:w-105 lg:right-0 lg:h-190lg:w-190 lg:blur-[220px]  " /> */}
         <div className="hero-content relative z-10 mx-auto flex min-h-screen max-w-7xl items-center px-6 sm:px-8 lg:px-10">
           <HeroContent />
         </div>

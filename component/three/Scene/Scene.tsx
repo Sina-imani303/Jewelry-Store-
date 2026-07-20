@@ -91,7 +91,7 @@ export default function Scene({ progress }: Props) {
       <directionalLight position={[0, 5, -5]} intensity={1.2} color="#fdf3df" />
       <Environment preset="apartment" environmentIntensity={0.8} />
 
-      <group ref={group}>
+      <group ref={group} scale={0.7} position={[1.2, 0, 0]}>
         <Ring />
       </group>
     </>
