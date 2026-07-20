@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono, Inter } from "next/font/google";
 import "./globals.css";
 import { cn } from "@/lib/utils";
-import AOSInit from "@/component/AOSInt";
 import LenisProvider from "@/component/layout/LenizProvider";
 const inter = Inter({ subsets: ["latin"], variable: "--font-sans" });
 
@@ -39,10 +38,7 @@ export default function RootLayout({
       )}
     >
       <body className="min-h-screen overflow-x-hidden">
-        <LenisProvider>
-          <AOSInit />
-          {children}
-        </LenisProvider>
+        <LenisProvider>{children}</LenisProvider>
       </body>
     </html>
   );

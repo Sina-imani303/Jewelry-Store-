@@ -1,12 +1,33 @@
 "use client";
 
 import { ArrowUpRight } from "lucide-react";
-
+import { useLayoutEffect, useRef } from "react";
+import gsap from "gsap";
 export default function HeroContent() {
+  const contentRef = useRef<HTMLDivElement>(null);
+  useLayoutEffect(() => {
+    if (!contentRef.current) return;
+
+    const ctx = gsap.context(() => {
+      gsap.from(contentRef.current, {
+        x: -80,
+        opacity: 0,
+        duration: 1,
+        ease: "power3.out",
+        scrollTrigger: {
+          trigger: contentRef.current,
+          start: "top 80%",
+          toggleActions: "play none none none",
+        },
+      });
+    }, contentRef);
+
+    return () => ctx.revert();
+  }, []);
   return (
     <div
       className="flex h-full flex-col justify-center px-6 sm:px-8 lg:pl-8 py-20 sm:items-center sm:justify-center sm:text-center"
-      data-aos="fade-right"
+      ref={contentRef}
     >
       <span className="text-[10px] sm:text-xs lg:text-sm tracking-[4px] lg:tracking-[8px] uppercase text-[#C6A15B]">
         Luxury Collection

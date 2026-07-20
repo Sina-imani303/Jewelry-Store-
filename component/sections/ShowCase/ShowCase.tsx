@@ -2,24 +2,80 @@
 
 import { ArrowUpRight } from "lucide-react";
 import Image from "next/image";
-
+import { useLayoutEffect, useRef } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+gsap.registerPlugin(ScrollTrigger);
 export default function ShowCase() {
+  const titleRef = useRef<HTMLDivElement>(null);
+  const arrowRef = useRef<HTMLButtonElement>(null);
+  const imageRef = useRef<HTMLDivElement>(null);
+  const contentRef = useRef<HTMLDivElement>(null);
+  useLayoutEffect(() => {
+    const ctx = gsap.context(() => {
+      gsap.from(titleRef.current, {
+        x: -80,
+        opacity: 0,
+        duration: 1,
+        ease: "power3.out",
+        scrollTrigger: {
+          trigger: titleRef.current,
+          start: "top 85%",
+          toggleActions: "play none none none",
+        },
+      });
+
+      gsap.from(arrowRef.current, {
+        x: 80,
+        opacity: 0,
+        duration: 0.8,
+        ease: "power3.out",
+        scrollTrigger: {
+          trigger: arrowRef.current,
+          start: "top 85%",
+          toggleActions: "play none none none",
+        },
+      });
+
+      gsap.from(imageRef.current, {
+        rotateY: -90,
+        opacity: 0,
+        duration: 1.1,
+        ease: "power3.out",
+        transformPerspective: 1000,
+        transformOrigin: "left center",
+        scrollTrigger: {
+          trigger: imageRef.current,
+          start: "top 80%",
+          toggleActions: "play none none none",
+        },
+      });
+
+      gsap.from(contentRef.current, {
+        x: -80,
+        opacity: 0,
+        duration: 1,
+        ease: "power3.out",
+        scrollTrigger: {
+          trigger: contentRef.current,
+          start: "top 80%",
+          toggleActions: "play none none none",
+        },
+      });
+    });
+
+    return () => ctx.revert();
+  }, []);
   return (
     <section id="showcase" className="bg-[#f7f5f1] py-20 md:py-28 lg:py-40">
       <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
         <div className="flex items-end justify-between">
-          <div>
-            <span
-              className="text-[10px] sm:text-xs lg:text-sm uppercase tracking-[4px] lg:tracking-[8px] text-[#C6A15B]"
-              data-aos="fade-right"
-            >
+          <div ref={titleRef}>
+            <span className="text-[10px] sm:text-xs lg:text-sm uppercase tracking-[4px] lg:tracking-[8px] text-[#C6A15B]">
               Signature Piece
             </span>
 
-            <h2
-              className="mt-4 sm:mt-6 lg:mt-8 text-5xl sm:text-6xl md:text-7xl lg:text-[82px] leading-[0.9] font-light text-[#111]"
-              data-aos="fade-right"
-            >
+            <h2 className="mt-4 sm:mt-6 lg:mt-8 text-5xl sm:text-6xl md:text-7xl lg:text-[82px] leading-[0.9] font-light text-[#111]">
               Crafted
               <br />
               To Last
@@ -28,7 +84,7 @@ export default function ShowCase() {
 
           <button
             className="flex h-12 w-12 sm:h-14 sm:w-14 lg:h-16 lg:w-16 items-center justify-center rounded-full border border-zinc-300 text-black transition duration-300 hover:border-black"
-            data-aos="fade-left"
+            ref={arrowRef}
           >
             <ArrowUpRight size={20} />
           </button>
@@ -39,7 +95,7 @@ export default function ShowCase() {
             <div className="relative aspect-square overflow-hidden rounded-[24px] lg:rounded-[40px] bg-white p-4 lg:p-6">
               <div
                 className="relative h-full w-full overflow-hidden rounded-[20px] lg:rounded-[32px]"
-                data-aos="flip-right"
+                ref={imageRef}
               >
                 <Image
                   src="/images/images.jpg"
@@ -54,7 +110,7 @@ export default function ShowCase() {
 
           <div
             className="order-2 lg:order-1 flex items-center justify-center h-full"
-            data-aos="fade-right"
+            ref={contentRef}
           >
             <div className="max-w-lg text-center lg:text-left">
               <span className="text-xs sm:text-sm uppercase tracking-[4px] lg:tracking-[6px] text-zinc-400">
