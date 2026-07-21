@@ -79,6 +79,7 @@ export default function Navbar() {
                 key={item.name}
                 href={item.href}
                 className="text-sm uppercase tracking-[3px] text-zinc-800 transition hover:text-black"
+                scroll={true}
               >
                 {item.name}
               </Link>
